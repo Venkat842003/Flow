@@ -13,6 +13,7 @@ import saveSteps from "../api/savesSteps";
 import deleteStep from "../api/deleteStep";
 import { apiFetch } from "../api/api";
 import LoadingOverlay from "../components/LoadingOverlay";
+import { Eye, EyeOff } from "lucide-react";
 
 const NODE_WIDTH = 220;
 const NODE_HEIGHT = 90;
@@ -590,6 +591,18 @@ function FlowEditor() {
     }
   }
 
+  function updateIssue(updates) {
+    setIssue((prev) => ({ ...prev, ...updates }));
+  }
+
+  function handleActiveChange(issue) {
+    const confirm = window.confirm(
+      `Are you sure you want to set the issue to ${issue.is_active ? "inactive" : "active"} status?`,
+    );
+    if (!confirm) return;
+    updateIssue({ is_active: !issue.is_active });
+  }
+
   function onNodeClick(_, node) {
     if (node.id.startsWith("issue-")) return;
 
@@ -605,6 +618,9 @@ function FlowEditor() {
         </h1>
         <div className="flex gap-2 justify-end">
           <Button onClick={handleAddStep}>Add Step</Button>
+          <Button onClick={() => handleActiveChange(issue)}>
+            {issue?.is_active ? <Eye size={16} /> : <EyeOff size={16} />}
+          </Button>
 
           <Button onClick={handleSave}>
             {saveLoading ? "Saving..." : "Save"}

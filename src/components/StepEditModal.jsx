@@ -3,10 +3,8 @@ import Button from "./Button";
 import StepDropdown from "./StepDropdown";
 
 function StepEditModal({
-  issue_id,
   step,
   steps,
-  issues,
   handleUpdate,
   handleDeleteStep,
   handleStartStepChange,
@@ -17,7 +15,6 @@ function StepEditModal({
   onClose,
   handleAddOption,
 }) {
-
   async function handleNextStepChange(currentStep, value, option = null) {
     if (value === "create") {
       await handleCreateNextStep(currentStep, option);

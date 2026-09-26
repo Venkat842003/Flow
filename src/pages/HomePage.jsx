@@ -18,7 +18,8 @@ function HomePage() {
 
   useEffect(() => {
     async function fetchIssues() {
-      const issues = await getIssues();
+      const data = await getIssues();
+      const issues = data.filter((issue) => issue.is_active);
       setData(issues);
     }
     fetchIssues();

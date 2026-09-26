@@ -52,4 +52,58 @@ async function deleteIssue(req, res) {
   }
 }
 
-module.exports = { getIssues, createIssue, deleteIssue };
+async function updateIssue(req, res) {
+  const { issueId } = req.params;
+  const description = req.body.description;
+
+  try {
+    const result = await pool.query(
+      `
+        UPDATE issues SET description =$1 WHERE id=$2 RETURNING *`,
+      [description, issueId],
+    );
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        message: "Issue not found",
+      });
+    }
+    res.json(result.rows[0]);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({
+      message: "Failed to update Issue",
+    });
+  }
+}
+
+async function updateIssueStatus(req, res) {
+  const { issueId } = req.params;
+  const activeStatus = req.body.activeStatus;
+
+  try {
+    const result = await pool.query(
+      `
+        UPDATE issues SET is_active =$1 WHERE id=$2 RETURNING *`,
+      [activeStatus, issueId],
+    );
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        message: "Issue not found",
+      });
+    }
+    res.json(result.rows[0]);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({
+      message: "Failed to update Issue",
+    });
+  }
+}
+
+module.exports = {
+  getIssues,
+  createIssue,
+  deleteIssue,
+  updateIssue,
+  updateIssueStatus,
+};
