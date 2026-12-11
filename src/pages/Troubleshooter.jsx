@@ -16,6 +16,7 @@ function Troubleshooter() {
   const [transitioning, setTransitioning] = useState(false);
   const [loading, setLoading] = useState(false);
 
+  const [loadedImageUrl, setLoadedImageUrl] = useState(null);
   const [currentStep, setCurrentStep] = useState(null);
 
   const [previousIssue, setPreviousIssue] = useState(null);
@@ -274,12 +275,24 @@ function Troubleshooter() {
             ))}
         </div>
 
-        {currentStep.image_url && (
-          <img
-            className="w-full max-w-7xl object-contain h-auto"
-            src={currentStep.image_url}
-            alt="Step Illustration"
-          />
+        {currentStep?.image_url && (
+          <div className="w-full max-w-7xl">
+            {loadedImageUrl !== currentStep.image_url && (
+              <div className="h-64 flex items-center justify-center">
+                <div className="h-8 w-8 animate-spin rounded-full border-4 border-neutral-400 border-t-transparent" />
+              </div>
+            )}
+
+            <img
+              key={currentStep.image_url}
+              src={currentStep.image_url}
+              alt="Step Illustration"
+              className={`w-full object-contain h-auto ${
+                loadedImageUrl === currentStep.image_url ? "block" : "hidden"
+              }`}
+              onLoad={() => setLoadedImageUrl(currentStep.image_url)}
+            />
+          </div>
         )}
       </div>
     </div>
